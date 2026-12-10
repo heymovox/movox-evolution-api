@@ -10,8 +10,9 @@
 # ============================================================================
 set -uo pipefail
 
-# Render injects PORT (default 10000). Evolution reads SERVER_PORT.
-export SERVER_PORT="${SERVER_PORT:-${PORT:-10000}}"
+# Render injects PORT (default 10000); prefer it over SERVER_PORT so the app
+# always binds where Render routes traffic. Evolution itself reads SERVER_PORT.
+export SERVER_PORT="${PORT:-${SERVER_PORT:-10000}}"
 export NODE_ENV="${NODE_ENV:-production}"
 
 # Prisma CLI expects DATABASE_URL. Use the same URI Evolution uses.
