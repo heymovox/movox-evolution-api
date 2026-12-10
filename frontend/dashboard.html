@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | MovoX WhatsApp API</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .sidebar-item:hover { background: rgba(37, 99, 235, 0.05); }
+    .sidebar-item.active { background: rgba(37, 99, 235, 0.1); border-left: 4px solid #2563eb; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- Sidebar -->
+  <aside class="fixed h-full w-64 bg-white border-r border-gray-200 z-40">
+    <div class="p-6 border-b border-gray-200">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-green-500 flex items-center justify-center text-white font-bold">M</div>
+        <span class="font-bold text-xl tracking-tight">MovoX</span>
+      </div>
+    </div>
+    <nav class="p-4 space-y-1">
+      <div class="px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">Manage</div>
+      <a href="#" class="sidebar-item active flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-700">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 008 0z"></path></svg>
+        Instances
+      </a>
+      <a href="#" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:text-gray-900">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+        Messages
+      </a>
+      <a href="#" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:text-gray-900">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891 1.077 1.337 1.707.707L15.586 15h-2.414a1 1 0 01-1-1v-2z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 15H8v-2a2 2 0 012-2h6a2 2 0 012 2v2z"></path></svg>
+        Webhooks
+      </a>
+      <a href="#" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:text-gray-900">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11v7a4 4 0 00-8 0V5M5 9h14l1-12H4l1 12z"></path></svg>
+        API Keys
+      </a>
+      <div class="px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider mt-8 mb-4">Account</div>
+      <a href="#" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:text-gray-900">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.5 0 8.5.5 8.5 8.5v5c0 .5-.5 8.5-8.5 8.5h-5c-.5 0-8.5-.5-8.5-8.5v-5c0-.5.5-8.5 8.5-8.5z"></path></svg>
+        Billing
+      </a>
+      <a href="#" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:text-gray-900">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+        Settings
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 p-6 max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
+        <p class="text-gray-500 text-sm">Manage your WhatsApp API instances and view activity</p>
+      </div>
+      <button class="px-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition shadow-lg shadow-green-200">
+        + Create Instance
+      </button>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-gray-500">Total instances</p>
+            <h3 class="text-2xl font-bold mt-1">3</h3>
+          </div>
+          <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">📱</div>
+        </div>
+        <p class="text-xs text-gray-400 mt-3">1 open, 2 connecting</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-gray-500">Messages sent (24h)</p>
+            <h3 class="text-2xl font-bold mt-1">247</h3>
+          </div>
+          <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">✉️</div>
+        </div>
+        <p class="text-xs text-gray-400 mt-3">↑ 12% from yesterday</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-gray-500">Webhook events</p>
+            <h3 class="text-2xl font-bold mt-1">1,890</h3>
+          </div>
+          <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600">🪝</div>
+        </div>
+        <p class="text-xs text-gray-400 mt-3">99.8% delivery rate</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-gray-500">API calls (24h)</p>
+            <h3 class="text-2xl font-bold mt-1">5,432</h3>
+          </div>
+          <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600">🔑</div>
+        </div>
+        <p class="text-xs text-gray-400 mt-3">Avg 140ms response</p>
+      </div>
+    </div>
+
+    <!-- Instances Table -->
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+        <h3 class="font-semibold text-gray-900">WhatsApp Instances</h3>
+        <div class="flex items-center gap-2">
+          <input type="text" placeholder="Search instances..." class="px-3 py-1.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-green-500 outline-none w-64" />
+          <button class="px-3 py-1.5 text-xs bg-green-600 text-white rounded-lg">Refresh</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead>
+            <tr class="border-b border-gray-100 bg-gray-50">
+              <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase">Instance</th>
+              <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase">Number</th>
+              <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase">Status</th>
+              <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase">Messages (24h)</th>
+              <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase">Webhook</th>
+              <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-medium">BT</div>
+                  <div>
+                    <div class="font-medium text-gray-900 text-sm">movox-test</div>
+                    <div class="text-xs text-gray-500">cmxhudcqv05w4ja01nzzadu22</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-900">+91 95006 21262</td>
+              <td class="px-6 py-4">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700">
+                  <span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> Open
+                </span>
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-900">47</td>
+              <td class="px-6 py-4">
+                <span class="text-xs font-medium text-green-600">Configured</span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <button class="text-xs text-green-600 hover:text-green-800 font-medium">View QR</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 font-medium">CS</div>
+                  <div>
+                    <div class="font-medium text-gray-900 text-sm">movox-support</div>
+                    <div class="text-xs text-gray-500">cmxhudcqv05w4ja01nzzadu23</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-900">Not linked</td>
+              <td class="px-6 py-4">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600">
+                  <span class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-pulse"></span> Connecting
+                </span>
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-900">0</td>
+              <td class="px-6 py-4">
+                <span class="text-xs font-medium text-gray-400">Not set</span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <button class="text-xs text-gray-600 hover:text-gray-800 font-medium">Scan QR</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-medium">BS</div>
+                  <div>
+                    <div class="font-medium text-gray-900 text-sm">movox-sales</div>
+                    <div class="text-xs text-gray-500">cmxhudcqv05w4ja01nzzadu24</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-900">+1 (555) 000-000</td>
+              <td class="px-6 py-4">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700">
+                  <span class="w-1.5 h-1.5 bg-yellow-400 rounded-full animate-pulse"></span> Connecting
+                </span>
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-900">0</td>
+              <td class="px-6 py-4">
+                <span class="text-xs font-medium text-gray-400">Not set</span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <button class="text-xs text-gray-600 hover:text-gray-800 font-medium">Scan QR</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="mt-8 bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-100">
+        <h3 class="font-semibold text-gray-900">Recent Activity</h3>
+      </div>
+      <div class="divide-y divide-gray-100">
+        <div class="px-6 py-4 flex items-center gap-4">
+          <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-xs font-bold">✓</div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-900">Message sent to +91 95006 21262</p>
+            <p class="text-xs text-gray-500">via movox-test • 2 minutes ago</p>
+          </div>
+          <span class="text-xs text-green-600 font-medium">Delivered</span>
+        </div>
+        <div class="px-6 py-4 flex items-center gap-4">
+          <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-xs font-bold">🪝</div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-900">Webhook event received</p>
+            <p class="text-xs text-gray-500">send.message • 15 minutes ago</p>
+          </div>
+          <span class="text-xs text-gray-600 font-medium">200 OK</span>
+        </div>
+        <div class="px-6 py-4 flex items-center gap-4">
+          <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 text-xs font-bold">📱</div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-900">Instance connected</p>
+            <p class="text-xs text-gray-500">movox-test • 1 hour ago</p>
+          </div>
+          <span class="text-xs text-green-600 font-medium">Open</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 text-center text-gray-500 text-sm">
+      <p>API Gateway: <a href="https://wap.heymovox.com/" class="text-green-600 hover:text-green-700 font-medium">https://wap.heymovox.com/</a></p>
+      <p class="mt-2">GitHub: <a href="https://github.com/heymovox/movox-evolution-api" class="text-green-600 hover:text-green-700 font-medium">heymovox/movox-evolution-api</a></p>
+    </div>
+  </main>
+
+</body>
+</html>

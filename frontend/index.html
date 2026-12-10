@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MovoX WhatsApp API Gateway | Pricing & Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .glass { background: rgba(255,255,255,0.7); backdrop-filter: blur(8px); }
+    .gradient-text { background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .feature-card:hover { transform: translateY(-4px); }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- Navbar -->
+  <nav class="fixed w-full z-50 glass border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-green-500 flex items-center justify-center text-white font-bold">M</div>
+          <span class="font-bold text-xl tracking-tight">MovoX WhatsApp API</span>
+        </div>
+        <div class="hidden md:flex items-center gap-6 font-medium text-gray-600">
+          <a href="#pricing" class="hover:text-green-600 transition">Pricing</a>
+          <a href="#features" class="hover:text-green-600 transition">Features</a>
+          <a href="#docs" class="hover:text-green-600 transition">Docs</a>
+          <a href="https://wap.heymovox.com/" class="text-gray-900 hover:text-green-600 transition">API Gateway →</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-green-600 transition">Sign in</button>
+          <button class="px-5 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 transition shadow-lg shadow-green-200">Get started</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+    <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6"><span class="gradient-text">WhatsApp</span> API for growing businesses</h1>
+    <p class="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+      Connect your customers on WhatsApp with Evolution API v2.3.8. Official Baileys integration, REST endpoints, webhook delivery, and multi-instance management — no custom WhatsApp protocol required.
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4 mb-12">
+      <a href="#pricing" class="px-8 py-4 bg-green-600 text-white rounded-xl font-semibold text-lg hover:bg-green-700 transition shadow-lg shadow-green-200">View Pricing</a>
+      <a href="https://wap.heymovox.com/" class="px-8 py-4 border border-gray-200 rounded-xl font-semibold text-lg text-gray-700 hover:border-green-500 hover:text-green-700 transition">Open API Gateway</a>
+    </div>
+    <div class="flex justify-center gap-8 text-sm text-gray-500">
+      <span>✓ Free tier available</span>
+      <span>✓ No WhatsApp protocol lock-in</span>
+      <span>✓ Consent-first messaging</span>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-24 px-4 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 mb-3">Simple, transparent pricing</h2>
+        <p class="text-gray-600">Start free. Upgrade as you scale. No hidden fees.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <!-- Free -->
+        <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 flex flex-col">
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Free</h3>
+          <div class="text-4xl font-bold mb-4">$0<span class="text-lg font-normal text-gray-500">/mo</span></div>
+          <p class="text-sm text-gray-500 mb-6">For testing and development</p>
+          <ul class="space-y-3 mb-8 text-sm text-gray-600">
+            <li class="flex items-center gap-2">✓ 1 WhatsApp instance</li>
+            <li class="flex items-center gap-2">✓ 1,000 messages/month</li>
+            <li class="flex items-center gap-2">✓ Webhook delivery</li>
+            <li class="flex items-center gap-2">✓ REST API access</li>
+            <li class="flex items-center gap-2 text-gray-400">✗ Priority support</li>
+            <li class="flex items-center gap-2 text-gray-400">✗ Custom domain</li>
+          </ul>
+          <button class="w-full py-3 border border-gray-300 rounded-xl text-gray-700 font-medium hover:bg-gray-100 transition">Start free</button>
+          <p class="text-xs text-gray-400 mt-4">Render free tier</p>
+        </div>
+
+        <!-- Starter -->
+        <div class="bg-white p-8 rounded-2xl border-2 border-green-500 flex flex-col shadow-lg shadow-green-100 relative">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Most popular</div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Starter</h3>
+          <div class="text-4xl font-bold mb-4">$19<span class="text-lg font-normal text-gray-500">/mo</span></div>
+          <p class="text-sm text-gray-500 mb-6">For small businesses</p>
+          <ul class="space-y-3 mb-8 text-sm text-gray-600">
+            <li class="flex items-center gap-2">✓ 3 WhatsApp instances</li>
+            <li class="flex items-center gap-2">✓ 10,000 messages/month</li>
+            <li class="flex items-center gap-2">✓ Webhook delivery</li>
+            <li class="flex items-center gap-2">✓ Custom domain support</li>
+            <li class="flex items-center gap-2">✓ Email support</li>
+            <li class="flex items-center gap-2">✓ Media messaging</li>
+          </ul>
+          <button class="w-full py-3 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition shadow-lg shadow-green-200">Get started</button>
+        </div>
+
+        <!-- Pro -->
+        <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 flex flex-col">
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Pro</h3>
+          <div class="text-4xl font-bold mb-4">$79<span class="text-lg font-normal text-gray-500">/mo</span></div>
+          <p class="text-sm text-gray-500 mb-6">For scaling teams</p>
+          <ul class="space-y-3 mb-8 text-sm text-gray-600">
+            <li class="flex items-center gap-2">✓ 15 WhatsApp instances</li>
+            <li class="flex items-center gap-2">✓ 50,000 messages/month</li>
+            <li class="flex items-center gap-2">✓ Webhook delivery + retries</li>
+            <li class="flex items-center gap-2">✓ Custom domain support</li>
+            <li class="flex items-center gap-2">✓ Priority email support</li>
+            <li class="flex items-center gap-2">✓ Media + location messaging</li>
+          </ul>
+          <button class="w-full py-3 border border-gray-300 rounded-xl text-gray-700 font-medium hover:bg-gray-100 transition">Contact sales</button>
+        </div>
+      </div>
+
+      <div class="mt-16 text-center">
+        <p class="text-sm text-gray-500">All paid plans include 14-day free trial. Cancel anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-24 px-4 bg-gray-50">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 mb-3">Built for compliance and scale</h2>
+        <p class="text-gray-600">Everything you need to run WhatsApp at business scale.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-xl border border-gray-200 feature-card transition">
+          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 mb-4">⚡</div>
+          <h4 class="font-bold text-gray-900 mb-2">Evolution API v2.3.8</h4>
+          <p class="text-sm text-gray-600">Pinned stable release — no breaking protocol changes.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-gray-200 feature-card transition">
+          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 mb-4">🔐</div>
+          <h4 class="font-bold text-gray-900 mb-2">Strong auth</h4>
+          <p class="text-sm text-gray-600">API key enforcement on all data endpoints.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-gray-200 feature-card transition">
+          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 mb-4">🪝</div>
+          <h4 class="font-bold text-gray-900 mb-2">Webhooks</h4>
+          <p class="text-sm text-gray-600">JWT-signed event delivery with idempotency.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-gray-200 feature-card transition">
+          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 mb-4">📱</div>
+          <h4 class="font-bold text-gray-900 mb-2">Multi-instance</h4>
+          <p class="text-sm text-gray-600">Run multiple WhatsApp numbers from one gateway.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-gray-200 feature-card transition">
+          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 mb-4">🛡️</div>
+          <h4 class="font-bold text-gray-900 mb-2">Compliance-first</h4>
+          <p class="text-sm text-gray-600">Consent-only messaging. No unsolicited bulk.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-gray-200 feature-card transition">
+          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 mb-4">☁️</div>
+          <h4 class="font-bold text-gray-900 mb-2">Free tier ready</h4>
+          <p class="text-sm text-gray-600">Render + Neon + Cloudflare free-tier compatible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compliance notice -->
+  <section class="py-16 px-4 bg-white border-t border-gray-200">
+    <div class="max-w-4xl mx-auto bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-lg">
+      <h3 class="font-bold text-amber-900 mb-2">WhatsApp compliance notice</h3>
+      <p class="text-amber-800 text-sm mb-2">Use consent only. Never send unsolicited bulk messages. WhatsApp may ban accounts that violate policy. Baileys sessions on the Render free tier are not durable across spin-downs — sessions may be lost.</p>
+      <p class="text-amber-600 text-xs mt-2">See docs/TESTING.md for the full verification checklist.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-4 border-t border-gray-200 bg-gray-50">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded bg-green-500 flex items-center justify-center text-white font-bold text-sm">M</div>
+        <span class="font-bold text-gray-900">MovoX WhatsApp API Gateway</span>
+      </div>
+      <p class="text-sm text-gray-500">© 2026 MovoX Beyond Digital. Built on Evolution API + Baileys.</p>
+      <div class="flex items-center gap-4 text-sm text-gray-500">
+        <a href="#" class="hover:text-gray-900">Terms</a>
+        <a href="#" class="hover:text-gray-900">Privacy</a>
+        <a href="https://github.com/heymovox/movox-evolution-api" class="hover:text-gray-900">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
