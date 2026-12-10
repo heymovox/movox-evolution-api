@@ -1,0 +1,132 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+#
+# MovoX WhatsApp API Gateway - Render Blueprint
+#
+# Free-tier, development/testing deployment:
+#   * One Docker web service on the Render Free plan (no persistent disk).
+#   * PostgreSQL is an EXTERNAL Neon free-tier database (DATABASE_CONNECTION_URI
+#     is supplied in the Render Dashboard, never committed here).
+#   * Local in-process cache only (CACHE_REDIS_ENABLED=false).
+#
+# IMPORTANT - read docs/TROUBLESHOOTING.md and docs/SECURITY.md before deploying.
+# A Render Free web service sleeps after 15 minutes of inactivity and has an
+# ephemeral filesystem, so WhatsApp/Baileys sessions do not survive restarts or
+# spin-downs. This is a testing configuration, not a 24/7 production setup.
+
+previews:
+  generation: off
+
+services:
+  - type: web
+    name: movox-whatsapp-gateway
+    runtime: docker
+    plan: free
+    region: oregon
+    numInstances: 1
+
+    # Evolution API v2.3.8 exposes GET / as its liveness/version endpoint.
+    # There is no dedicated /health route in this release.
+    healthCheckPath: /
+    autoDeployTrigger: commit
+
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+
+    envVars:
+      # --- Server -----------------------------------------------------------
+      - key: PORT
+        value: "10000"
+      - key: SERVER_TYPE
+        value: http
+      # The entrypoint derives SERVER_PORT from PORT when unset; set explicitly
+      # here so local runs behave the same way.
+      - key: SERVER_PORT
+        value: "10000"
+      - key: SERVER_URL
+        value: https://wa-api.heymovox.com
+
+      # Disable the bundled Evolution Manager UI to reduce public surface area.
+      # Re-enable only behind additional authentication, or remove entirely.
+      - key: SERVER_DISABLE_MANAGER
+        value: "true"
+
+      # Restrict CORS instead of allowing every origin.
+      - key: CORS_ORIGIN
+        value: "https://heymovox.com,https://www.heymovox.com"
+      - key: CORS_METHODS
+        value: "GET,POST,PUT,DELETE"
+      - key: CORS_CREDENTIALS
+        value: "false"
+
+      # --- Database (Neon free tier) ---------------------------------------
+      - key: DATABASE_PROVIDER
+        value: postgresql
+      # Supplied manually in the Render Dashboard after the first apply.
+      - key: DATABASE_CONNECTION_URI
+        sync: false
+      - key: DATABASE_CONNECTION_CLIENT_NAME
+        value: movox_wa_gateway
+      # Keep application data; these are safe defaults for testing.
+      - key: DATABASE_SAVE_DATA_INSTANCE
+        value: "true"
+      - key: DATABASE_SAVE_DATA_NEW_MESSAGE
+        value: "true"
+      - key: DATABASE_SAVE_MESSAGE_UPDATE
+        value: "true"
+      - key: DATABASE_SAVE_DATA_CONTACTS
+        value: "true"
+      - key: DATABASE_SAVE_DATA_CHATS
+        value: "true"
+
+      # --- Cache (local only; no Redis on the free tier) -------------------
+      - key: CACHE_REDIS_ENABLED
+        value: "false"
+      - key: CACHE_LOCAL_ENABLED
+        value: "true"
+      - key: CACHE_LOCAL_TTL
+        value: "600"
+      - key: CACHE_REDIS_SAVE_INSTANCES
+        value: "false"
+
+      # --- Authentication ---------------------------------------------------
+      # Render generates a random base64 256-bit value on first apply.
+      - key: AUTHENTICATION_API_KEY
+        generateValue: true
+      - key: AUTHENTICATION_EXPOSE_IN_FETCH_INSTANCES
+        value: "false"
+
+      # --- Housekeeping / observability ------------------------------------
+      - key: DEL_INSTANCE
+        value: "false"
+      - key: TELEMETRY_ENABLED
+        value: "false"
+      - key: LOG_LEVEL
+        value: ERROR,WARN,INFO,LOG
+      - key: LOG_BAILEYS
+        value: error
+      - key: WEBSOCKET_ENABLED
+        value: "false"
+      - key: TZ
+        value: Asia/Kolkata
+      - key: LANGUAGE
+        value: en
+      - key: CONFIG_SESSION_PHONE_CLIENT
+        value: MovoX Beyond Digital
+
+      # --- Webhooks ---------------------------------------------------------
+      # Disabled by default. Enable per-instance at runtime, or set a global
+      # receiver URL once docs/WEBHOOK_GUIDE.md is implemented.
+      - key: WEBHOOK_GLOBAL_ENABLED
+        value: "false"
+
+      # Retry knobs used if you enable global webhooks later.
+      - key: WEBHOOK_RETRY_MAX_ATTEMPTS
+        value: "10"
+      - key: WEBHOOK_RETRY_INITIAL_DELAY_SECONDS
+        value: "5"
+      - key: WEBHOOK_RETRY_USE_EXPONENTIAL_BACKOFF
+        value: "true"
+      - key: WEBHOOK_RETRY_MAX_DELAY_SECONDS
+        value: "300"
+      - key: WEBHOOK_REQUEST_TIMEOUT_MS
+        value: "30000"

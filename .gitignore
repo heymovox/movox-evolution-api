@@ -1,0 +1,24 @@
+# Never commit real credentials or session data
+.env
+.env.local
+*.local
+
+# Node / webhook receiver
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Local Evolution API runtime artifacts (never commit sessions)
+instances/
+store/
+tmp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Test output
+coverage/
+*.log

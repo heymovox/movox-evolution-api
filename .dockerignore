@@ -1,0 +1,14 @@
+.git
+.gitignore
+node_modules
+webhook-receiver/node_modules
+docs
+examples
+*.md
+.env
+.env.*
+instances
+store
+tmp
+coverage
+*.log
