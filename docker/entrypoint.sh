@@ -105,9 +105,12 @@ patch_health_version_check || echo "[movox] WARN: health version check patch fai
 patch_listen_and_health || echo "[movox] WARN: listen/CORS patch failed (continuing)"
 
 # Run migrations when a database is configured.
-if [ -n "${DATABASE_CONNECTION_URI:-}" ]; then
+if [ "${SKIP_MIGRATIONS:-false}" = "true" ]; then
+  echo "[movox] SKIP_MIGRATIONS=true; skipping Prisma migrations."
+elif [ -n "${DATABASE_CONNECTION_URI:-}" ]; then
   max_attempts=10
   attempt=1
+  echo "[movox] Running database migrations (attempt ${attempt}/${max_attempts})..."
   until node_modules/.bin/prisma migrate deploy --schema "prisma/${DATABASE_PROVIDER:-postgresql}-schema.prisma"; do
     if [ "$attempt" -ge "$max_attempts" ]; then
       echo "[movox] ERROR: database migrations failed after ${max_attempts} attempts." >&2
@@ -115,6 +118,7 @@ if [ -n "${DATABASE_CONNECTION_URI:-}" ]; then
     fi
     echo "[movox] Migration attempt ${attempt}/${max_attempts} failed; retrying in 5s..." >&2
     attempt=$((attempt + 1))
+    echo "[movox] Running database migrations (attempt ${attempt}/${max_attempts})..."
     sleep 5
   done
   echo "[movox] Database schema is ready."
