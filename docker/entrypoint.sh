@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env sh
+#!/usr/bin/env sh
 set -eu
 
 # Render (and other PaaS) inject PORT. Evolution API reads SERVER_PORT.
@@ -21,26 +21,41 @@ fi
 
 # Workaround (v2.3.8): upstream GET / fetches https://web.whatsapp.com/sw.js on
 # every request with no timeout. On networks where that host is slow/blocked the
-# handler hangs and platform health checks never pass. Patch the built util to
-# return the bundled Baileys version immediately (no external call).
+# handler hangs and platform health checks never pass. Patch the built util and
+# the bundled main.js to avoid that external call.
 patch_health_version_check() {
   node - <<'NODE'
 const fs = require('fs');
 const targets = [
   '/evolution/dist/utils/fetchLatestWaWebVersion.js',
   '/evolution/dist/utils/fetchLatestWaWebVersion.mjs',
+  '/evolution/dist/main.js',
 ];
 for (const f of targets) {
   try {
     if (!fs.existsSync(f)) continue;
-    const src = fs.readFileSync(f, 'utf8');
+    let src = fs.readFileSync(f, 'utf8');
     if (!src.includes('web.whatsapp.com/sw.js')) {
       console.log('[movox] health version check: no external fetch found in', f);
       continue;
     }
+    if (f.endsWith('main.js')) {
+      const before = src;
+      // Replace the inlined WA web version fetch so GET / never makes an external call.
+      src = src.replace(/async\s+\w+\s*=>\{try\{let\{data:\w+\}=await\s+\w+\.default\.get\("https:\/\/web\.whatsapp\.com\/sw\.js"[\s\S]*?catch\(\w+\)\{return\{version:\(await\(0,\w+\.fetchLatestBaileysVersion\)\(\)\)\.version,isLatest:!1,error:\w+\}\}\}/,
+        'async()=>{try{const v=(await(0,Hn.fetchLatestBaileysVersion)()).version;return{version:v||[2,3000,1024],isLatest:!1}}catch(e){return{version:[2,3000,1024],isLatest:!1,error:e}}}');
+      if (src === before) {
+        src = src.split('https://web.whatsapp.com/sw.js').join('http://127.0.0.1:9/sw.js');
+        console.log('[movox] WARN: neutered WA version URL fallback in', f);
+      } else {
+        console.log('[movox] patched inlined WA version fetch in', f);
+      }
+      if (src !== before) fs.writeFileSync(f, src);
+      continue;
+    }
     const out = f.endsWith('.mjs')
-      ? "import r from 'baileys';\nexport const fetchLatestWaWebVersion=async()=>{try{return{version:r.version,isLatest:!1}}catch(e){return{version:[2,3000,0],isLatest:!1,error:e}}};\nexport default fetchLatestWaWebVersion;\n"
-      : "const r=require('baileys');const A=async()=>{try{return{version:r.version,isLatest:!1}}catch(e){return{version:[2,3000,0],isLatest:!1,error:e}}};module.exports=A;module.exports.default=A;\n";
+      ? "import r from 'baileys';\nexport const fetchLatestWaWebVersion=async()=>{try{return{version:r.version,isLatest:!1}}catch(e){return{version:[2,3000,1024],isLatest:!1,error:e}}};\nexport default fetchLatestWaWebVersion;\n"
+      : "const r=require('baileys');const A=async()=>{try{return{version:r.version,isLatest:!1}}catch(e){return{version:[2,3000,1024],isLatest:!1,error:e}}};module.exports=A;module.exports.default=A;\n";
     fs.writeFileSync(f, out);
     console.log('[movox] patched health version check:', f);
   } catch (e) {
@@ -50,8 +65,7 @@ for (const f of targets) {
 NODE
 }
 
-# Bind explicitly to 0.0.0.0 for PaaS health checks (Node default is usually fine,
-# but be explicit). Also add a lightweight /healthz alias in the built router.
+# Bind explicitly to 0.0.0.0 for PaaS health checks.
 patch_listen_and_health() {
   node - <<'NODE'
 const fs = require('fs');
@@ -81,8 +95,7 @@ echo "[movox] ============================================"
 patch_health_version_check || echo "[movox] WARN: health version check patch failed (continuing)"
 patch_listen_and_health || echo "[movox] WARN: listen patch failed (continuing)"
 
-# Run migrations when a database is configured. On Render the DB may be
-# momentarily unreachable during cold start, so retry a few times.
+# Run migrations when a database is configured.
 if [ -n "${DATABASE_CONNECTION_URI:-}" ]; then
   max_attempts=10
   attempt=1
@@ -100,17 +113,12 @@ else
   echo "[movox] DATABASE_CONNECTION_URI is not set; skipping migrations."
 fi
 
-# Background self-check: logs whether the local health endpoint responds.
-# This helps diagnose platform health-check routing issues without exposing secrets.
+# Background self-check: logs status + small body for diagnostics (no secrets).
 (
   sleep 15
   i=1
   while [ "$i" -le 12 ]; do
-    code=$(node -e "const http=require('http');const r=http.get('http://127.0.0.1:${SERVER_PORT}/metrics',res=>{process.stdout.write(String(res.statusCode));res.resume();});r.setTimeout(5000,()=>{r.destroy();process.stdout.write('timeout')});r.on('error',e=>process.stdout.write('err'))" 2>/dev/null || echo "err")
-    echo "[movox] self-check /metrics -> ${code}"
-    if [ "$code" = "200" ]; then
-      exit 0
-    fi
+    node -e "const http=require('http');const r=http.get('http://127.0.0.1:${SERVER_PORT}/metrics',res=>{let b='';res.on('data',d=>{if(b.length<400)b+=d.toString()});res.on('end',()=>{console.log('[movox] self-check /metrics -> '+res.statusCode+' '+b.replace(/\n/g,'\\\\n').slice(0,400))});});r.setTimeout(5000,()=>{r.destroy();console.log('[movox] self-check /metrics -> timeout')});r.on('error',e=>console.log('[movox] self-check /metrics -> err '+e.message))" 2>/dev/null || echo "[movox] self-check /metrics -> err"
     i=$((i + 1))
     sleep 10
   done
