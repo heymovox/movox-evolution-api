@@ -66,6 +66,8 @@ NODE
 }
 
 # Bind explicitly to 0.0.0.0 for PaaS health checks.
+# Also allow missing Origin headers so platform health checks / server-to-server
+# calls are not rejected by browser-oriented CORS restrictions.
 patch_listen_and_health() {
   node - <<'NODE'
 const fs = require('fs');
@@ -79,9 +81,16 @@ try {
   if (s.includes(before)) { s = s.split(before).join(after); changed = true; console.log('[movox] patched listen to 0.0.0.0'); }
   else if (s.includes('"0.0.0.0"')) { console.log('[movox] listen already patched'); }
   else { console.log('[movox] WARN: listen pattern not found'); }
+
+  const corsBefore = 'origin(r,a){let{ORIGIN:c}=E.get("CORS");return c.includes("*")||c.indexOf(r)!==-1?a(null,!0):a(new Error("Not allowed by CORS"))}';
+  const corsAfter  = 'origin(r,a){let{ORIGIN:c}=E.get("CORS");return !r||c.includes("*")||c.indexOf(r)!==-1?a(null,!0):a(new Error("Not allowed by CORS"))}';
+  if (s.includes(corsBefore)) { s = s.split(corsBefore).join(corsAfter); changed = true; console.log('[movox] patched CORS to allow missing Origin'); }
+  else if (s.includes('return !r||c.includes("*")')) { console.log('[movox] CORS already patched'); }
+  else { console.log('[movox] WARN: CORS pattern not found'); }
+
   if (changed) fs.writeFileSync(f, s);
 } catch (e) {
-  console.log('[movox] WARN: could not patch listen:', String(e && e.message || e));
+  console.log('[movox] WARN: could not patch listen/CORS:', String(e && e.message || e));
 }
 NODE
 }
@@ -93,7 +102,7 @@ echo "[movox] Database provider  : ${DATABASE_PROVIDER:-postgresql}"
 echo "[movox] ============================================"
 
 patch_health_version_check || echo "[movox] WARN: health version check patch failed (continuing)"
-patch_listen_and_health || echo "[movox] WARN: listen patch failed (continuing)"
+patch_listen_and_health || echo "[movox] WARN: listen/CORS patch failed (continuing)"
 
 # Run migrations when a database is configured.
 if [ -n "${DATABASE_CONNECTION_URI:-}" ]; then
