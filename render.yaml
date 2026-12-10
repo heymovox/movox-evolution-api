@@ -25,9 +25,12 @@ services:
     region: singapore
     numInstances: 1
 
-    # Evolution API v2.3.8 exposes GET / as its liveness/version endpoint.
-    # There is no dedicated /health route in this release.
-    healthCheckPath: /
+    # Upstream GET / fetches https://web.whatsapp.com/sw.js on every request with
+    # no timeout; on networks where that host is slow/unreachable the handler
+    # hangs and platform health checks never pass. The Prometheus /metrics
+    # endpoint is fully synchronous, so it is the reliable liveness probe.
+    # (GET / still works for humans when outbound access to WhatsApp is fine.)
+    healthCheckPath: /metrics
     autoDeployTrigger: commit
 
     dockerfilePath: ./Dockerfile
@@ -97,6 +100,13 @@ services:
         value: "false"
 
       # --- Housekeeping / observability ------------------------------------
+      # Prometheus metrics power the /metrics health check. No auth/IP gate is
+      # applied; restrict the endpoint at Cloudflare/a gateway before any
+      # non-testing exposure.
+      - key: PROMETHEUS_METRICS
+        value: "true"
+      - key: METRICS_AUTH_REQUIRED
+        value: "false"
       - key: DEL_INSTANCE
         value: "false"
       - key: TELEMETRY_ENABLED

@@ -58,7 +58,8 @@ flowchart LR
 | Container image | `evoapicloud/evolution-api:v2.3.8` | [`Dockerfile`](./Dockerfile) |
 | Node.js (inside image) | Node 24 Alpine (upstream image default) | upstream `Dockerfile` |
 | PostgreSQL | Neon-managed, latest supported major | Neon console |
-| Health endpoint | `GET /` | verified in v2.3.8 source (`src/api/routes/index.router.ts`) |
+| Platform health check | `GET /metrics` (Prometheus, synchronous) | enabled for Render; see [health check note](#health-check-note) |
+| Version/info endpoint | `GET /` | upstream handler makes an external WhatsApp request; can be slow if egress is restricted |
 
 Do **not** change the base image to `latest`. A mutable tag would make deployments
 irreproducible and can silently change Baileys behaviour.
@@ -120,23 +121,27 @@ you will use it as the `apikey` header.
 The first build pulls a ~400 MB image and runs Prisma migrations, so it can take several minutes.
 Watch logs for `[movox] Database schema is ready.` and `HTTP - ON`.
 
-Verify:
+Verify (liveness probe used by Render):
 
 ```bash
 BASE_URL=https://<your-service>.onrender.com
+curl -fsS "$BASE_URL/metrics" | head -n 1     # evolution_environment_info{...} 1
+```
+
+Version/info endpoint:
+
+```bash
 curl -fsS "$BASE_URL/" | jq .
+# {"status":200,"message":"Welcome to the Evolution API, it is working!","version":"2.3.8", ...}
 ```
 
-Expected (fields vary):
+### Health check note
 
-```json
-{
-  "status": 200,
-  "message": "Welcome to the Evolution API, it is working!",
-  "version": "2.3.8",
-  "clientName": "movox_wa_gateway"
-}
-```
+Upstream's `GET /` calls `https://web.whatsapp.com/sw.js` on **every** request with no timeout.
+On networks where that host is slow or unreachable, `/` hangs. For this reason the Render
+Blueprint enables Prometheus metrics (`PROMETHEUS_METRICS=true`) and probes `/metrics`, which is
+synchronous. `GET /` still works for humans when outbound access is available. Restrict
+`/metrics` at Cloudflare/a gateway before exposing the service beyond testing.
 
 ### 3. Create and connect a test instance
 

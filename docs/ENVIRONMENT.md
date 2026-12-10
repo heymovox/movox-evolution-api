@@ -124,8 +124,8 @@ always works.
 | --- | --- | --- |
 | `TELEMETRY_ENABLED` | `true` upstream | Set `false` to disable anonymous usage reporting. |
 | `TELEMETRY_URL` | empty | Leave empty. |
-| `PROMETHEUS_METRICS` | `false` | Enables `/metrics`. |
-| `METRICS_AUTH_REQUIRED` | `true` | Basic-auth gate when metrics are on. |
+| `PROMETHEUS_METRICS` | `false` upstream; `true` here | Enables synchronous `/metrics`, used as the platform health probe because `GET /` makes an unbounded external request. |
+| `METRICS_AUTH_REQUIRED` | `true` upstream; `false` here | Basic-auth gate; must stay off for the platform probe to work unauthenticated. |
 | `METRICS_USER` / `METRICS_PASSWORD` | empty | Required if auth is required. |
 | `METRICS_ALLOWED_IPS` | localhost | Restrict scrapers. |
 | `SENTRY_DSN` | empty | Optional error tracking. |

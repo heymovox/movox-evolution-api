@@ -30,13 +30,21 @@ In Render **Logs**, expect:
 HTTP - ON: 10000
 ```
 
-**Check:**
+**Check (liveness probe used by Render):**
 
 ```bash
-curl -fsS "$BASE_URL/" | jq .
+curl -fsS "$BASE_URL/metrics" | head -n 1
+# evolution_environment_info{version="2.3.8",clientName="movox_wa_gateway",...} 1
 ```
 
-Expected: HTTP 200 with `"version": "2.3.8"`.
+Also check the version/info endpoint:
+
+```bash
+curl -fsS --max-time 30 "$BASE_URL/" | jq .
+```
+
+Expected: HTTP 200 with `"version": "2.3.8"` (may be slow if outbound access to
+`web.whatsapp.com` is restricted).
 
 - [ ] Migration attempts succeeded.
 - [ ] Server logs show the listener on the correct port.
@@ -45,12 +53,18 @@ Expected: HTTP 200 with `"version": "2.3.8"`.
 ## 2. Health endpoint
 
 ```bash
-curl -sS -o /dev/null -w '%{http_code}\n' "$BASE_URL/"
+curl -sS -o /dev/null -w '%{http_code}\n' "$BASE_URL/metrics"
 # 200
 ```
 
-- [ ] Returns 200.
-- [ ] `clientName` matches `movox_wa_gateway`.
+The metrics payload includes `evolution_environment_info{version="2.3.8",clientName="movox_wa_gateway"}`.
+
+> Why not `/`? Upstream's `GET /` fetches `https://web.whatsapp.com/sw.js` on every request with
+> no timeout, so it can hang when egress is restricted. `/metrics` is synchronous and is the
+> configured `healthCheckPath`.
+
+- [ ] `/metrics` returns 200.
+- [ ] Version/client name are present.
 
 ## 3. PostgreSQL connectivity
 
@@ -237,7 +251,7 @@ set -euo pipefail
 : "${BASE_URL:?}" "${API_KEY:?}" "${INSTANCE:?}" "${NUMBER:?}"
 
 echo '== health =='
-curl -fsS "$BASE_URL/" | jq -c '{status,version}'
+curl -fsS "$BASE_URL/metrics" | head -n 1
 
 echo '== auth enforcement =='
 test "$(curl -sS -o /dev/null -w '%{http_code}' "$BASE_URL/instance/fetchInstances")" = "401"

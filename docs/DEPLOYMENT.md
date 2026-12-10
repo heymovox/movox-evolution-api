@@ -101,8 +101,8 @@ in the commit (`.gitignore` excludes it).
 ### Option B — Manual web service
 
 1. **New > Web Service >** select the repository.
-2. Set **Language = Docker**, **Plan = Free**, **Region = Oregon**.
-3. Set **Health Check Path = `/`**.
+2. Set **Language = Docker**, **Plan = Free**, **Region = Singapore** (matches the Neon region).
+3. Set **Health Check Path = `/metrics`** (synchronous; see the health check note below).
 4. Add the environment variables listed in [`ENVIRONMENT.md`](./ENVIRONMENT.md), at minimum:
 
    | Key | Value |
@@ -113,7 +113,7 @@ in the commit (`.gitignore` excludes it).
    | `SERVER_URL` | `https://wa-api.heymovox.com` |
    | `SERVER_DISABLE_MANAGER` | `true` |
    | `DATABASE_PROVIDER` | `postgresql` |
-   | `DATABASE_CONNECTION_URI` | Neon string with `sslmode=require` |
+   | `DATABASE_CONNECTION_URI` | Neon string with `sslmode=require` (add `pgbouncer=true&connection_limit=1` when using the pooled endpoint) |
    | `DATABASE_CONNECTION_CLIENT_NAME` | `movox_wa_gateway` |
    | `CACHE_REDIS_ENABLED` | `false` |
    | `CACHE_LOCAL_ENABLED` | `true` |
@@ -122,6 +122,8 @@ in the commit (`.gitignore` excludes it).
    | `AUTHENTICATION_EXPOSE_IN_FETCH_INSTANCES` | `false` |
    | `DEL_INSTANCE` | `false` |
    | `TELEMETRY_ENABLED` | `false` |
+   | `PROMETHEUS_METRICS` | `true` |
+   | `METRICS_AUTH_REQUIRED` | `false` |
    | `LOG_LEVEL` | `ERROR,WARN,INFO,LOG` |
    | `WEBHOOK_GLOBAL_ENABLED` | `false` |
 
@@ -239,8 +241,11 @@ images or base64 values — they grant account access.
 Run the full checklist in [`TESTING.md`](./TESTING.md). Minimum smoke test:
 
 ```bash
-# 1. Health
-curl -fsS "$BASE_URL/" | jq .
+# 1. Liveness (platform health endpoint)
+curl -fsS "$BASE_URL/metrics" | head -n 1
+
+# 1b. Version/info (may be slow if web.whatsapp.com is unreachable)
+curl -fsS --max-time 30 "$BASE_URL/" | jq -c '{status,version}' || true
 
 # 2. Authentication is enforced (expect 401 without a key)
 curl -sS -o /dev/null -w '%{http_code}\n' "$BASE_URL/instance/fetchInstances"
@@ -263,7 +268,7 @@ Copy this into your final handover:
 | --- | --- |
 | Render service name / URL | |
 | Render plan | Free |
-| Health check path | `/` |
+| Health check path | `/metrics` |
 | Evolution API version | 2.3.8 |
 | Container image digest/tag | `evoapicloud/evolution-api:v2.3.8` |
 | Neon project / region | |

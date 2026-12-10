@@ -39,10 +39,11 @@ publicly. This is a review of the configuration shipped in this repository, not 
   that pin the old key.
 - Missing/invalid keys return `401`. Do not log received keys.
 
-The health endpoint `GET /` is intentionally public so Render can monitor liveness. It returns
-version/client metadata only — no instances, messages, or credentials. If even that is
-unacceptable, front the service with a gateway that blocks `/` externally and uses a private
-health probe.
+The platform health endpoint is `GET /metrics`, which is intentionally unauthenticated so Render
+can monitor liveness. It exposes version, client name, server URL, and instance count/names/states
+— no messages or credentials. Upstream's `GET /` also leaks no credentials but performs an unbounded
+external request, so it is not used as the probe. Restrict `/metrics` at Cloudflare/a gateway before
+any exposure beyond testing.
 
 ## Secret handling
 
