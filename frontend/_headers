@@ -1,0 +1,31 @@
+/*
+  Security headers for MovoX WhatsApp API Gateway frontend
+*/
+/*
+  * {
+    X-Content-Type-Options: "nosniff"
+    X-Frame-Options: "DENY"
+    Referrer-Policy: "strict-origin-when-cross-origin"
+    Content-Security-Policy: "default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://*.clerk.accounts.dev https://*.clerk.com; connect-src 'self' https://*.clerk.accounts.dev https://*.clerk.com https://wap.heymovox.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:;"
+  }
+*/
+
+/*
+  Routes for SPA - all routes serve index.html equivalent for our static pages
+*/
+/*
+  /register.html {
+    src: "/register.html"
+    headers: { "Cache-Control": "public, max-age=3600" }
+  }
+
+  /signin.html {
+    src: "/signin.html"
+    headers: { "Cache-Control": "public, max-age=3600" }
+  }
+
+  /dashboard.html {
+    src: "/dashboard.html"
+    headers: { "Cache-Control": "no-cache" }
+  }
+*/

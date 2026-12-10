@@ -1,0 +1,6 @@
+[
+  { "src": "/register.html", "dest": "/register.html", "status": 200 },
+  { "src": "/signin.html", "dest": "/signin.html", "status": 200 },
+  { "src": "/dashboard.html", "dest": "/dashboard.html", "status": 200 },
+  { "src": "/(.*)", "dest": "/index.html", "status": 200 }
+]
