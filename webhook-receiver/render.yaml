@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: movox-webhook-receiver
+    env: node
+    region: singapore
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: WEBHOOK_JWT_SECRET
+        sync: false
+      - key: WEBHOOK_API_KEY
+        sync: false
+      - key: WEBHOOK_AUTH_DISABLED
+        value: "false"
+      - key: DEDUPE_TTL_MS
+        value: "900000"
+      - key: MAX_BODY_BYTES
+        value: "5mb"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "120"
