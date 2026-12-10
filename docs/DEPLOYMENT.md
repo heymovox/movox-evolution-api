@@ -34,7 +34,8 @@ Required local tools: `git`, `curl`, `jq`. Optional: Node.js 20+ for the webhook
 ## 1. Create the Neon PostgreSQL database
 
 1. Sign in at <https://console.neon.tech/> and create an organization/project (Free plan).
-2. Choose a region close to your Render region (Oregon default).
+2. Choose a region close to your Render region. This deployment uses **Singapore** to match the
+   Neon database (`ap-southeast-1`).
 3. Create a database, e.g. `movox_gateway`.
 4. From the **Connection Details** panel copy the connection string. Two forms are available:
 

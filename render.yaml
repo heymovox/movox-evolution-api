@@ -21,7 +21,8 @@ services:
     name: movox-whatsapp-gateway
     runtime: docker
     plan: free
-    region: oregon
+    # Match the Neon database region (ap-southeast-1) to minimise latency.
+    region: singapore
     numInstances: 1
 
     # Evolution API v2.3.8 exposes GET / as its liveness/version endpoint.
